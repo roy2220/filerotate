@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/lestrrat-go/strftime"
+	"github.com/roy2220/strftime"
 	"github.com/roy2220/writev"
 )
 
@@ -125,7 +125,7 @@ func OpenFile(options Options) (io.WriteCloser, error) {
 			return nil, fmt.Errorf("filerotate: get absolute path: %w", err)
 		}
 	}
-	filePathPattern, err := strftime.New(options.FilePathPattern)
+	filePathPattern, err := strftime.Compile(options.FilePathPattern)
 	if err != nil {
 		return nil, fmt.Errorf("filerotate: invalid file path pattern: %w", err)
 	}
@@ -159,7 +159,7 @@ func OpenFile(options Options) (io.WriteCloser, error) {
 var ErrClosed = errors.New("filerotate: closed")
 
 type writeCloser struct {
-	filePathPattern  *strftime.Strftime
+	filePathPattern  *strftime.Formatter
 	symbolicLinkPath string
 	fileSizeLimit    int64
 	ensureNewline    bool
@@ -182,7 +182,7 @@ type writeCloser struct {
 }
 
 func newWriteCloser(
-	filePathPattern *strftime.Strftime,
+	filePathPattern *strftime.Formatter,
 	symbolicLinkPath string,
 	fileSizeLimit int64,
 	ensureNewline bool,
@@ -481,7 +481,7 @@ func (wc *writeCloser) CloseOutdatedFile(now time.Time) {
 
 func (wc *writeCloser) renderBaseFilePathLocked(now time.Time) []byte {
 	if unixNow := now.Unix(); wc.baseFilePathTime != unixNow {
-		wc.baseFilePathBytes = wc.filePathPattern.FormatBuffer(wc.baseFilePathBytes[:0], now)
+		wc.baseFilePathBytes = wc.filePathPattern.AppendTime(wc.baseFilePathBytes[:0], now)
 		wc.baseFilePathTime = unixNow
 	}
 	return wc.baseFilePathBytes

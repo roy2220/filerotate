@@ -1,9 +1,7 @@
-github.com/lestrrat-go/envload v0.0.0-20180220234015-a3eb8ddeffcc h1:RKf14vYWi2ttpEmkA4aQ3j4u9dStX2t4M8UM6qqNsG8=
-github.com/lestrrat-go/envload v0.0.0-20180220234015-a3eb8ddeffcc/go.mod h1:kopuH9ugFRkIXf3YoqHKyrJ9YfUFsckUU9S7B+XP+is=
-github.com/lestrrat-go/strftime v1.1.1 h1:zgf8QCsgj27GlKBy3SU9/8MMgegZ8UCzlCyHYrUF0QU=
-github.com/lestrrat-go/strftime v1.1.1/go.mod h1:YDrzHJAODYQ+xxvrn5SG01uFIQAeDTzpxNVppCz7Nmw=
 github.com/roy2220/stracetest v0.3.1 h1:yyfAhcfKvylBM3XaGQaQ0YmWbAJF/bUiohLzCwW1cSc=
 github.com/roy2220/stracetest v0.3.1/go.mod h1:iuf+tby+e/il9sBbXiz/98ZOtdjfUkfHS3uCqqDTnSE=
+github.com/roy2220/strftime v0.4.0 h1:5u8g/f/ZLRYHMc6s2/L3+pCGICZxXvUukNq33ZcFbZg=
+github.com/roy2220/strftime v0.4.0/go.mod h1:qSMUPExA8SAv0JzesMkOPwd9E+QMf1W9Y17CO6/aDug=
 github.com/roy2220/writev v0.2.2 h1:woBOqBcXL8odefW+BI9CBEB6PJDTNvrDyAo2aqytq6s=
 github.com/roy2220/writev v0.2.2/go.mod h1:6o2nwLFTwC096qSxfk7teo6UtDiuKA/1vu/JQDxXclU=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
